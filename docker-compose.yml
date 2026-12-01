@@ -1,0 +1,26 @@
+services:
+    db:  #ServiceName
+        image: postgres:16-alpine
+        ports:
+            - "5433:5432"
+        environment:
+            POSTGRES_DB: ${DB_NAME}
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+        networks:
+            - incidentsense-net
+        volumes:
+            - incidentreportdata:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL","pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 10s 
+
+volumes:
+    incidentreportdata:
+
+networks:
+    incidentsense-net:
+        driver: bridge
