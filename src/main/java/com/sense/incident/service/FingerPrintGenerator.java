@@ -15,7 +15,7 @@ import com.sense.incident.dto.IncidentAlertRequest;
 public class FingerprintGenerator {
 
     private final Clock clock;
-    private final long WINDOW_SECONDS = 300;
+    private final static long WINDOW_SECONDS = 300;
 
     public FingerprintGenerator(Clock clock) {
         this.clock = clock;
@@ -23,11 +23,11 @@ public class FingerprintGenerator {
 
     public String generate(IncidentAlertRequest request) {
         try {
-            long timeBucket = clock.instant().getEpochSecond() / this.WINDOW_SECONDS;
+            long timeBucket = clock.instant().getEpochSecond() / WINDOW_SECONDS;
 
             String rawKey = String.join("|",
                     request.serviceName().trim().toLowerCase(Locale.ROOT),
-                    request.endpoint().trim().toLowerCase(Locale.ROOT),
+                    request.endpoint().trim(),
                     String.valueOf(request.httpStatus()),
                     String.valueOf(timeBucket));
 
